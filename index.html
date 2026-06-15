@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Collab Board</title>
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <span class="logo">◫</span>
+        <div>
+          <h1>Collab Board</h1>
+          <p class="subtitle">Screenshot-uri, text și răspunsuri — live, fără cont</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="status" id="status">
+          <span class="dot"></span>
+          <span id="status-text">Conectare...</span>
+        </div>
+        <button type="button" class="btn btn-ghost" id="copy-link">Copiază link</button>
+        <button type="button" class="btn btn-primary" id="new-room">Cameră nouă</button>
+      </div>
+    </header>
+
+    <section class="toolbar">
+      <div class="room-info">
+        <span>Cameră:</span>
+        <code id="room-id">...</code>
+      </div>
+      <p class="hint"><kbd>Ctrl</kbd>+<kbd>V</kbd> lipește screenshot · Enter trimite text · Răspunde la orice postare</p>
+    </section>
+
+    <section class="composer-card">
+      <label class="composer-label" for="composer">Mesaj nou</label>
+      <textarea
+        id="composer"
+        rows="3"
+        autofocus
+        autocomplete="off"
+        spellcheck="true"
+        placeholder="Scrie un mesaj... Enter trimite, Shift+Enter linie nouă"
+      ></textarea>
+      <div class="composer-preview hidden" id="composer-preview">
+        <span class="composer-preview-label">Ce scrii acum</span>
+        <span class="composer-preview-text" id="composer-preview-text"></span>
+      </div>
+      <div class="composer-actions">
+        <span class="paste-hint">Lipește și imagini direct aici</span>
+        <button type="button" class="btn btn-primary" id="send-text">Trimite</button>
+      </div>
+    </section>
+
+    <main class="board" id="board">
+      <div class="items" id="items"></div>
+      <div class="empty" id="empty-state">
+        <div class="empty-icon">📋</div>
+        <p>Nimic încă. Scrie un mesaj sau lipește un screenshot.</p>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js?v=2"></script>
+</body>
+</html>
